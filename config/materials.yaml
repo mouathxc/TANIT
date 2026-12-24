@@ -1,0 +1,30 @@
+# Preliminary effective optical properties.
+# Assumed values, not manufacturer specifications.
+
+faces:
+  "+X":
+    absorptivity: 0.85
+    emissivity: 0.85
+
+  "-X":
+    absorptivity: 0.85
+    emissivity: 0.85
+
+  "+Y":
+    absorptivity: 0.85
+    emissivity: 0.85
+
+  "-Y":
+    absorptivity: 0.85
+    emissivity: 0.85
+
+  "+Z":
+    absorptivity: 0.30
+    emissivity: 0.80
+
+  "-Z":
+    absorptivity: 0.30
+    emissivity: 0.80
+
+bulk:
+  specific_heat: 900.0
