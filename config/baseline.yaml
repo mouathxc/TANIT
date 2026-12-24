@@ -1,0 +1,35 @@
+# CubeSat Thermal Engineering
+# Preliminary engineering configuration
+# All quantities use SI units unless specified.
+
+earth:
+  radius: 6371000.0
+  gravitational_parameter: 3.986004418e+14
+  albedo: 0.30
+  infrared_flux: 237.0
+
+orbit:
+  altitude: 500000.0
+  inclination_deg: 51.6
+  beta_angle_deg: 0.0
+
+spacecraft:
+  dimensions:
+    x: 0.10
+    y: 0.10
+    z: 0.34
+  mass: 4.0
+  attitude: nadir_pointing
+  initial_temperature: 293.15
+  internal_power: 5.0
+
+environment:
+  solar_irradiance: 1361.0
+  stefan_boltzmann: 5.670374419e-8
+  space_temperature: 3.0
+
+simulation:
+  number_of_orbits: 10
+  time_step: 10.0
+  relative_tolerance: 1.0e-6
+  absolute_tolerance: 1.0e-8
