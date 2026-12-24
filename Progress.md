@@ -26,3 +26,78 @@ These assumptions provide a reasonable starting point for preliminary spacecraft
 The next stage will focus on defining the spacecraft's orientation relative to Earth and the Sun. This includes calculating the solar direction, introducing the solar beta angle, implementing a nadir-pointing attitude and determining eclipse periods.
 
 These calculations will provide the foundation for modelling the external thermal loads acting on the CubeSat throughout its orbit.
+
+## Step 3 – Solar geometry and spacecraft attitude
+
+The orbital model was extended to account for the spacecraft's orientation relative to Earth and the Sun. A nadir-pointing attitude was implemented using a local orbital coordinate system.
+
+A configurable solar beta angle and a cylindrical Earth shadow model were introduced to determine sunlight and eclipse periods. The solar incidence on each of the six external spacecraft faces can now be calculated throughout the orbit.
+
+The analytical eclipse duration was compared with numerical eclipse detection. Additional tests were introduced to verify coordinate transformations, illumination behaviour and attitude consistency.
+
+### Current limitations
+
+The model assumes a fixed Sun direction during each simulation, a spherical Earth and a cylindrical shadow. Penumbra effects and attitude disturbances are not considered at this stage.
+
+### Next step
+
+Calculate the environmental thermal loads acting on each spacecraft face, including direct solar radiation, reflected solar radiation from Earth and terrestrial infrared radiation.
+## Step 4 – Environmental thermal loads
+
+The thermal environment of the CubeSat was modelled by considering direct solar radiation, Earth-reflected solar radiation and terrestrial infrared emission.
+
+The six external faces were assigned preliminary optical properties, allowing the absorbed thermal power to be calculated independently for each surface. A numerical integration method was implemented over the visible Earth disk to account for directional Earth radiation and the illumination of individual Earth surface elements.
+
+The simulation generates time-dependent environmental heat loads over three orbital periods. The results are exported as CSV files and visualized through total spacecraft and individual panel heat-load plots.
+
+Additional verification tests were introduced to check surface geometry, analytical Earth view factors, solar absorption, albedo bounds and the Stefan–Boltzmann radiation law.
+
+### Current limitations
+
+The optical properties are preliminary engineering assumptions. Earth is treated as a spherical body with uniform infrared emission and Lambertian solar reflection. Atmospheric effects, geographical variations in albedo and solar-cell electrical energy conversion are not yet included.
+
+### Next step
+
+Develop a single-node transient thermal model using the calculated environmental heat loads, internal power dissipation and temperature-dependent radiative cooling.
+
+## Step 5 – Single-node transient thermal model
+
+A lumped-capacitance thermal model was developed to predict the temperature evolution of the CubeSat throughout its orbit. The model combines the previously calculated environmental heat loads with internal power dissipation, thermal energy storage and temperature-dependent radiative cooling.
+
+The governing nonlinear energy balance was solved using an adaptive Runge–Kutta integration method. The simulation was extended over successive orbital periods to investigate the transition from the initial thermal state to a repeating orbital temperature cycle.
+
+The numerical implementation was verified through analytical heating and radiative cooling solutions, equilibrium energy balances and transient energy conservation tests.
+
+The simulation exports temperature histories, thermal performance indicators, power balances and periodic convergence data for further analysis.
+
+### Current limitations
+
+The spacecraft is represented by a single uniform temperature. Internal thermal gradients, component-specific heat generation, contact resistance and conductive heat transfer between individual components are not resolved.
+
+The effective thermal capacitance and surface optical properties remain preliminary engineering assumptions.
+
+### Next step
+
+Develop a multi-node thermal network to represent individual spacecraft panels, the battery, onboard electronics and the internal structure. Include conductive coupling between components and calculate their individual temperature histories.
+
+## Step 6 – Multi-node thermal network
+
+The single-node thermal model was extended into a ten-node thermal network representing the six external spacecraft panels, internal structure, battery, electronics and payload.
+
+Each node was assigned an individual mass, thermal capacitance and internal heat dissipation. Conductive heat transfer between components was represented through a symmetric thermal conductance matrix, while the external panels exchange radiation with the orbital environment.
+
+The resulting system of coupled nonlinear differential equations was solved over successive orbital periods to obtain individual component temperature histories and investigate periodic thermal convergence.
+
+The numerical implementation was verified through conductive energy conservation tests, analytical two-node heat transfer solutions and comparison with the existing single-node solver.
+
+A comparison between the single-node and multi-node models was introduced to evaluate internal temperature gradients and identify the limitations of the lumped-capacitance approximation.
+
+Preliminary component operating temperature limits were also introduced to support future thermal margin assessments and passive thermal control optimization.
+
+### Current limitations
+
+The internal architecture, component masses, thermal conductances and operating temperature limits are preliminary engineering assumptions. Internal radiative exchange, detailed contact resistance, anisotropic material properties and temperature-dependent properties are not yet resolved.
+
+### Next step
+
+Prepare a three-dimensional COMSOL Multiphysics model of the CubeSat to investigate spatial temperature distributions and compare finite-element results with the Python thermal network.

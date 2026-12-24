@@ -1,0 +1,87 @@
+# Preliminary 10-node CubeSat thermal network.
+# Masses in kg, specific heat in J/(kg K),
+# internal power in W, conductance in W/K.
+
+nodes:
+
+  "+X":
+    mass: 0.25
+    specific_heat: 900.0
+    internal_power: 0.0
+
+  "-X":
+    mass: 0.25
+    specific_heat: 900.0
+    internal_power: 0.0
+
+  "+Y":
+    mass: 0.25
+    specific_heat: 900.0
+    internal_power: 0.0
+
+  "-Y":
+    mass: 0.25
+    specific_heat: 900.0
+    internal_power: 0.0
+
+  "+Z":
+    mass: 0.10
+    specific_heat: 900.0
+    internal_power: 0.0
+
+  "-Z":
+    mass: 0.10
+    specific_heat: 900.0
+    internal_power: 0.0
+
+  structure:
+    mass: 0.80
+    specific_heat: 900.0
+    internal_power: 0.0
+
+  battery:
+    mass: 0.60
+    specific_heat: 1000.0
+    internal_power: 0.5
+
+  electronics:
+    mass: 0.70
+    specific_heat: 850.0
+    internal_power: 3.0
+
+  payload:
+    mass: 0.70
+    specific_heat: 800.0
+    internal_power: 1.5
+
+
+connections:
+
+  - ["+X", structure, 0.80]
+  - ["-X", structure, 0.80]
+  - ["+Y", structure, 0.80]
+  - ["-Y", structure, 0.80]
+  - ["+Z", structure, 0.40]
+  - ["-Z", structure, 0.40]
+
+  - [battery, structure, 0.25]
+  - [electronics, structure, 0.60]
+  - [payload, structure, 0.40]
+
+
+# Illustrative operating limits in Celsius.
+# Replace with actual component specifications.
+
+temperature_limits:
+
+  battery:
+    minimum: 0.0
+    maximum: 45.0
+
+  electronics:
+    minimum: -20.0
+    maximum: 70.0
+
+  payload:
+    minimum: -10.0
+    maximum: 50.0
