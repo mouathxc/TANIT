@@ -33,3 +33,6 @@ simulation:
   time_step: 10.0
   relative_tolerance: 1.0e-6
   absolute_tolerance: 1.0e-8
+
+  periodic_tolerance: 0.01
+  maximum_orbits: 100
