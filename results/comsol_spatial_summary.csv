@@ -1,0 +1,2 @@
+maximum_spread_K,mean_spread_K,rms_spread_K,peak_time_s,threshold_K,passed
+0.01141318954489634,0.00561861865225575,0.006054233912757565,1750,0.1,True

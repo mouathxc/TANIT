@@ -101,3 +101,29 @@ The internal architecture, component masses, thermal conductances and operating 
 ### Next step
 
 Prepare a three-dimensional COMSOL Multiphysics model of the CubeSat to investigate spatial temperature distributions and compare finite-element results with the Python thermal network.
+## Step 7 — COMSOL Finite Element Cross-Verification
+
+### Level A — Equivalent Homogeneous CubeSat
+
+I developed a three-dimensional transient thermal model in COMSOL Multiphysics to independently reproduce the Python single-node thermal model.
+
+The model uses an equivalent homogeneous solid with matching mass, heat capacity, external dimensions, surface emissivities and internal heat generation. Time-dependent environmental heat fluxes were imported directly from the Python orbital radiation model.
+
+A deliberately high thermal conductivity was assigned to approximate the isothermal assumption of the lumped thermal model.
+
+### Numerical results
+
+| Metric | Result |
+|---|---:|
+| Simulation comparison duration | 15.744 h |
+| RMSE | 0.002475 K |
+| MAE | 0.001954 K |
+| Maximum absolute error | 0.010811 K |
+| RMSE acceptance criterion | Passed |
+| Maximum error acceptance criterion | Passed |
+
+The results demonstrate excellent numerical agreement between the Python and COMSOL implementations over approximately ten orbital cycles.
+
+This comparison establishes numerical consistency under equivalent modelling assumptions rather than experimental validation of a real spacecraft.
+
+The remaining Level A verification task is to quantify the maximum spatial temperature difference within the finite-element model.
