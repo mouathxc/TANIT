@@ -67,16 +67,11 @@ orbital_time = np.append(
 
 # Match the single-node simulation duration
 
-summary = pd.read_csv(
-    ROOT / "results" / "thermal_summary.csv"
-)
+# Extended simulation for periodic convergence
 
-number_of_orbits = int(
-    summary["simulated_orbits"].iloc[0]
-)
+number_of_orbits = 20
 
 end_time = number_of_orbits * period
-
 
 # Preserve original environmental sampling points
 
@@ -85,7 +80,19 @@ time = np.concatenate([
     for k in range(number_of_orbits)
 ] + [np.array([end_time])])
 
-phase = time % period
+# Construct orbital phase explicitly to avoid
+# floating-point errors at orbital boundaries.
+
+phase = np.concatenate([
+    np.tile(
+        orbital_time[:-1],
+        number_of_orbits
+    ),
+    np.array([0.0])
+])
+
+assert len(time) == len(phase)
+assert np.all(np.diff(time) > 0)
 
 
 face_ids = [
@@ -122,6 +129,28 @@ for i, face in enumerate(FACE_NAMES):
     )
 
     flux = repeated_power / areas[i]
+    # Verify that every orbit receives identical loads.
+
+    samples_per_orbit = len(orbital_time) - 1
+
+    cycles = flux[:-1].reshape(
+        number_of_orbits,
+        samples_per_orbit
+    )
+
+    np.testing.assert_allclose(
+        cycles,
+        np.broadcast_to(cycles[0], cycles.shape),
+        rtol=0,
+        atol=1e-10
+    )
+
+    np.testing.assert_allclose(
+        flux[-1],
+        flux[0],
+        rtol=0,
+        atol=1e-10
+    )
 
     total_power += flux * areas[i]
 
