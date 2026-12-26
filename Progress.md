@@ -105,25 +105,111 @@ Prepare a three-dimensional COMSOL Multiphysics model of the CubeSat to investig
 
 ### Level A — Equivalent Homogeneous CubeSat
 
-I developed a three-dimensional transient thermal model in COMSOL Multiphysics to independently reproduce the Python single-node thermal model.
+**Status: Completed — All initial acceptance criteria passed.**
 
-The model uses an equivalent homogeneous solid with matching mass, heat capacity, external dimensions, surface emissivities and internal heat generation. Time-dependent environmental heat fluxes were imported directly from the Python orbital radiation model.
+I developed a three-dimensional transient thermal model in COMSOL Multiphysics to cross-verify the Python single-node thermal model.
 
-A deliberately high thermal conductivity was assigned to approximate the isothermal assumption of the lumped thermal model.
+The finite-element model uses an equivalent homogeneous solid with matching mass, heat capacity, external dimensions, surface emissivities and internal heat generation. Time-dependent environmental heat fluxes were imported from the Python orbital radiation model.
 
-### Numerical results
+An artificially high thermal conductivity of 10,000 W/(m·K) was selected to approximate the isothermal assumption of the lumped-capacitance model.
 
-| Metric | Result |
+### Numerical verification results
+
+| Metric | Result | Acceptance threshold | Status |
+|---|---:|---:|---|
+| RMSE | 0.002475 K | 0.1 K | PASS |
+| MAE | 0.001954 K | — | — |
+| Maximum absolute error | 0.010811 K | 0.5 K | PASS |
+| Maximum spatial temperature spread | 0.011413 K | 0.1 K | PASS |
+| Mean spatial temperature spread | 0.005619 K | — | — |
+| RMS spatial temperature spread | 0.006054 K | — | — |
+| Simulation duration | 15.744 h | — | — |
+
+The two numerical models demonstrated excellent agreement over approximately ten orbital cycles.
+
+The maximum spatial temperature difference remained sufficiently small to support the isothermal approximation used in the Level A benchmark.
+
+This milestone establishes numerical consistency between the Python lumped thermal model and the COMSOL finite-element model under equivalent physical assumptions.
+
+Experimental validation, mesh independence and time-step sensitivity remain outside the completed initial benchmark.
+
+The next development stage will introduce a hollow spacecraft geometry, realistic material properties and internal thermal components.
+## COMSOL Level B — Hollow Aluminum Enclosure
+
+**Completion date:** 26 December 2026
+
+**Status:** Completed — periodic convergence verified.
+
+Following the successful cross-verification of the equivalent solid model (Level A), I developed a hollow aluminum enclosure representing the external structure of the 3U CubeSat.
+
+### Model configuration
+
+- External dimensions: 100 × 100 × 340 mm.
+- Enclosure mass: 1.2 kg.
+- Aluminum density: 2700 kg/m³.
+- Specific heat capacity: 900 J/(kg·K).
+- Thermal conductivity: 167 W/(m·K).
+- Mesh: 17,238 tetrahedral elements.
+- Minimum mesh quality: 0.2904.
+- Average mesh quality: 0.5464.
+- Internal heat generation: 0 W.
+- Internal cavity surfaces assumed thermally insulated.
+
+### Numerical difficulties and corrective actions
+
+The initial simulation over ten orbital periods did not satisfy the periodic convergence criterion of 0.01 K. Extending the simulation to twenty orbits reduced the error but did not eliminate the remaining fluctuations.
+
+The exported temperature tables also contained only 10,000 samples, resulting in incomplete temporal coverage.
+
+To improve numerical accuracy, I refined the temporal configuration:
+
+- Maximum solver time step reduced from 10 s to 2 s.
+- Relative solver tolerance reduced from 1e-5 to 1e-7.
+- Output interval synchronized with the orbital period using 2,000 intervals per orbit.
+- Complete export of 40,001 temperature samples over twenty orbital periods.
+
+### Final thermal results
+
+The following thermal quantities were obtained during orbit 19, which was the final complete orbit available for comparison with Level A.
+
+| Quantity | Result |
 |---|---:|
-| Simulation comparison duration | 15.744 h |
-| RMSE | 0.002475 K |
-| MAE | 0.001954 K |
-| Maximum absolute error | 0.010811 K |
-| RMSE acceptance criterion | Passed |
-| Maximum error acceptance criterion | Passed |
+| Minimum average temperature | −40.411098°C |
+| Maximum average temperature | 0.348518°C |
+| Mean temperature | −18.299793°C |
+| Average temperature swing | 40.759616 K |
+| Coldest spatial point | −41.314034°C |
+| Hottest spatial point | 5.078232°C |
+| Maximum spatial temperature spread | 8.702338 K |
 
-The results demonstrate excellent numerical agreement between the Python and COMSOL implementations over approximately ten orbital cycles.
+### Independent periodic convergence verification
 
-This comparison establishes numerical consistency under equivalent modelling assumptions rather than experimental validation of a real spacecraft.
+The temperature profiles of orbits 19 and 20 were compared directly at corresponding orbital phases without temporal interpolation.
 
-The remaining Level A verification task is to quantify the maximum spatial temperature difference within the finite-element model.
+| Temperature quantity | Maximum periodic error |
+|---|---:|
+| Volume average | 0.00004664 K |
+| Spatial maximum | 0.00020118 K |
+| Spatial minimum | 0.00003963 K |
+
+The final periodic error was 0.00020118 K, approximately 49.7 times smaller than the prescribed acceptance threshold.
+
+**Periodic convergence: PASS.**
+
+### Physical interpretation
+
+Compared with the equivalent solid model, the hollow enclosure exhibits larger orbital temperature fluctuations and significant spatial temperature gradients. These differences are consistent with its lower thermal capacitance, finite thermal conductivity and absence of internal heat generation.
+
+The substantial reduction in periodic error following temporal refinement supports the interpretation that the previous convergence difficulties were predominantly numerical.
+
+### Limitations
+
+Mesh independence remains to be established. Since the solver time step, relative tolerance and output sampling interval were refined simultaneously, their individual contributions cannot yet be isolated.
+
+The original Level B model and raw temperature exports were overwritten during refinement. Previously recorded numerical metrics remain available, but a detailed comparison with the original raw results would require reproducing the earlier simulation.
+
+This stage establishes periodic numerical convergence rather than experimental validation.
+
+### Next stage
+
+Develop COMSOL Level C by integrating the internal structure, battery, electronics and payload into the hollow enclosure, while maintaining consistency with the Python multi-node thermal model.

@@ -22,3 +22,4 @@ comsol/*.csv
 # Editor and notebook caches
 .vscode/
 .ipynb_checkpoints/
+comsol/inputs_10_orbits/
