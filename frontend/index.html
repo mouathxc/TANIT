@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="application-name" content="TANIT" />
+    <meta name="author" content="Mouath Chouchane" />
+    <meta name="theme-color" content="#050b15" />
+    <meta
+      name="description"
+      content="TANIT — Orbital Thermal Intelligence. CubeSat Thermal Engineering research, passive thermal control and numerical verification."
+    />
+    <link rel="icon" type="image/svg+xml" href="/tanit.svg" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #030916;
+        color: #edf4ff;
+      }
+      #startup {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: #030916;
+      }
+      #root[inert] {
+        visibility: hidden;
+      }
+    </style>
+    <link rel="preload" href="/tanit.svg" as="image" />
+    <link rel="preload" href="/tanit-type.svg" as="image" />
+    <link rel="stylesheet" href="/src/startup.css" />
+    <script>
+      // Recover a failed entry script before the React error boundary exists.
+      window.addEventListener(
+        'error',
+        (event) => {
+          const script = event.target
+          if (
+            !(script instanceof HTMLScriptElement) ||
+            script.type !== 'module' ||
+            !script.src
+          )
+            return
+          function offerRetry() {
+            const screen = document.getElementById('startup')
+            if (!screen || screen.hidden) return
+            const panel = document.getElementById('startup-error')
+            screen.dataset.failed = 'true'
+            document.getElementById('skip-intro').hidden = true
+            const message = document.getElementById('startup-status')
+            message.hidden = true
+            panel.hidden = false
+            panel.querySelector('p').textContent =
+              'Unable to load TANIT. Check your connection and retry.'
+            const retry = panel.querySelector('button')
+            retry.onclick = () => {
+              panel.hidden = true
+              message.hidden = false
+              message.textContent = 'Retrying workspace initialization...'
+              delete screen.dataset.failed
+              screen.dataset.skipped = 'true'
+              const next = document.createElement('script')
+              next.type = 'module'
+              const url = new URL(script.src)
+              url.searchParams.set('retry', String(Date.now()))
+              next.src = url.href
+              script.replaceWith(next)
+            }
+            retry.focus()
+          }
+          if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', offerRetry, {
+              once: true,
+            })
+          } else offerRetry()
+        },
+        true,
+      )
+    </script>
+    <title>TANIT — Orbital Thermal Intelligence</title>
+  </head>
+  <body>
+    <section id="startup" aria-label="TANIT startup">
+      <button id="skip-intro" type="button" aria-keyshortcuts="Escape">
+        Skip Intro <kbd>Esc</kbd>
+      </button>
+      <div class="boot-panel">
+        <div class="orbital-loader" aria-hidden="true">
+          <div class="plasma"></div>
+          <img src="/tanit.svg" alt="" width="100" height="100" />
+        </div>
+        <img
+          class="boot-name"
+          src="/tanit-type.svg"
+          alt="TANIT"
+          width="232"
+          height="80"
+        />
+        <div class="boot-tagline">Orbital Thermal Intelligence</div>
+        <div class="startup-meter" aria-hidden="true"><i></i></div>
+        <div id="startup-status" role="status">Starting TANIT...</div>
+        <div id="startup-error" hidden>
+          <p role="alert"></p>
+          <button type="button">Retry initialization</button>
+        </div>
+      </div>
+      <div class="boot-credit">Developed by Mouath Chouchane</div>
+    </section>
+    <div id="root" inert></div>
+    <script>
+      // Keep Skip functional even before the application module arrives.
+      ;(() => {
+        const screen = document.getElementById('startup')
+        const button = document.getElementById('skip-intro')
+        screen.dataset.start = performance.now()
+        function skip() {
+          if (screen.hidden || button.hidden || screen.dataset.skipped) return
+          screen.dataset.skipped = 'true'
+          button.hidden = true
+          document.getElementById('startup-status').textContent =
+            'Waiting for the workspace...'
+          screen.dispatchEvent(new Event('skip'))
+        }
+        button.addEventListener('click', skip)
+        document.addEventListener(
+          'keydown',
+          (event) => {
+            if (event.key === 'Escape' && !screen.hidden && !button.hidden) {
+              event.preventDefault()
+              event.stopImmediatePropagation()
+              skip()
+            }
+          },
+          true,
+        )
+      })()
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

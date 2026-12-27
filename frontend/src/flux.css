@@ -1,0 +1,150 @@
+﻿.clock label,
+.percentage {
+  font-variant-numeric: tabular-nums;
+}
+.clock label {
+  min-width: 172px;
+}
+.clock b,
+.percentage {
+  font-family: 'JetBrains Mono', monospace;
+}
+.clock .percentage {
+  font-size: 18px;
+  min-width: 5ch;
+  text-align: right;
+  color: #7ddcff;
+}
+.clock span {
+  width: 102px;
+}
+.flux {
+  position: relative;
+  flex: 1;
+  min-width: 84px;
+  padding: 16px 0;
+  isolation: isolate;
+}
+.clock .flux input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  margin: 0;
+  opacity: 0;
+}
+.flux:focus-within {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+.track {
+  background: #203552;
+  border-radius: 12px;
+  height: 8px;
+  box-shadow: inset 0 1px 3px #020b19;
+}
+.fill {
+  position: relative;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(95deg, #2977eb, #36d9fa);
+  box-shadow:
+    inset 0 1px #fff5,
+    0 0 9px #38bdf836;
+  overflow: hidden;
+}
+.fill:before,
+.fill:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.fill:before {
+  background: linear-gradient(90deg, transparent 72%, #fff4 88%, transparent);
+  animation: flux 2.7s linear infinite paused;
+}
+.clock[data-running='true'] .fill:before {
+  animation-play-state: running;
+}
+.fill:after {
+  background: linear-gradient(90deg, transparent, #d6fbff);
+  left: auto;
+  width: 6px;
+  max-width: 100%;
+  transition: opacity 0.35s;
+}
+.shadow-band {
+  height: 3px;
+  background: #8196c4;
+  border-radius: 4px;
+  position: absolute;
+  inset: calc(50% + 8px) 0 auto;
+}
+.clock[data-done='true'] .fill:after {
+  opacity: 0;
+}
+.clock[data-done='true'] .fill {
+  animation: settle 0.65s ease-out;
+}
+@keyframes flux {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(30%);
+  }
+}
+@keyframes settle {
+  from {
+    filter: brightness(1.45);
+  }
+  to {
+    filter: brightness(1);
+  }
+}
+@media (max-width: 950px) {
+  .clock {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .clock .flux {
+    order: 5;
+    flex-basis: 100%;
+  }
+  .clock .percentage {
+    margin-left: auto;
+    font-size: 16px;
+  }
+  .clock span {
+    margin-left: 0;
+    width: auto;
+  }
+}
+@media (max-width: 520px) {
+  .clock label {
+    min-width: 0;
+  }
+  .clock b {
+    font-size: 12px;
+  }
+  .clock span {
+    order: 6;
+    margin: auto;
+    font-size: 12px;
+  }
+  .clock .flux {
+    flex-basis: 59%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clock .fill:before {
+    display: none;
+  }
+  .clock[data-done='true'] .fill,
+  .fill:after {
+    animation: none;
+    transition: none;
+  }
+}

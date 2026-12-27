@@ -1,4 +1,6 @@
-# Project Progress
+# TANIT — Orbital Thermal Intelligence
+
+## CubeSat Thermal Engineering research progress
 
 ## Step 1 – Project setup
 
@@ -210,6 +212,34 @@ The original Level B model and raw temperature exports were overwritten during r
 
 This stage establishes periodic numerical convergence rather than experimental validation.
 
-### Next stage
+## Level C · Completed — Preliminary 3D Thermal Assessment
 
-Develop COMSOL Level C by integrating the internal structure, battery, electronics and payload into the hollow enclosure, while maintaining consistency with the Python multi-node thermal model.
+COMSOL Level C provides a completed three-dimensional component-level thermal assessment of the baseline CubeSat. The model confirms the battery overcooling problem identified by the Python thermal network. Further periodic convergence and discretization studies would be required to establish quantitative predictive accuracy.
+
+The completed model integrates the battery, electronics and payload with 35,475 tetrahedra. Component distributions reveal spatial gradients, including an 8.68 K peak battery spread.
+
+The saved Level C component study reached orbit 10. Periodic errors are 0.12284 K for the battery, 0.05714 K for electronics and 0.05628 K for the payload. All exceed 0.01 K. On matched orbit 10, component-average RMS differences from Python are approximately 2.76, 4.99 and 1.15 K respectively. Both models identify the baseline cold battery violation. Mesh independence is not established. Further COMSOL simulations, including optimized 3D verification, are deferred to future research.
+
+Six parameter sweeps led to a grid over side emissivity and battery coupling. The maximum-margin candidate passed 27 of 27 discrete scenarios with a 9.57 K worst margin. This is a Python screening result. No optimized COMSOL run, experimental validation, physical feasibility assessment or global optimality proof is available.
+
+## Modular mission-control workstation
+
+Added a validated dashboard snapshot, provenance manifest, five React views, persistent widget layouts, interactive plots and shared simulation phase. The comparison plots omit unsupported early Level A periodic differences because the average export starts at 13,370 s. The original records are unchanged.
+
+The existing 62 tests and five new Python checks passed, together with three frontend unit tests, lint, the production build and headless Chromium checks at 1460 and 390 px. See [README](README.md) for assumptions, launch commands and reproduction requirements.
+
+## TANIT interface and initialization
+
+The header, sidebar, browser metadata and footer use the TANIT identity. The application initializes the mission snapshot and dashboard module together, waits for font loading to settle and offers a retry on failure. Three-dimensional widgets retain their independent loading indicators. Branding does not change the scientific modules, repository paths or result archive.
+
+Developed by Mouath Chouchane
+
+## Research & Guide
+
+Added a seven-step onboarding tour, a compact Overview introduction and an engineering report covering the original mission through passive control and numerical verification. The report reuses the exported results, links to the working views and includes a searchable glossary. Chart explanations identify assumptions, comparisons and limits. This interface update adds no new simulation runs or validation claims.
+
+## TANIT startup presentation
+
+The eight-second intro begins in the HTML shell, independently of data readiness. The workspace stays inert until the handoff. Skip Intro and Escape bypass the presentation, while Help → Replay Startup preserves the selected view and simulation clock. Reduced motion skips the automatic animation. The time bar measures the intro only.
+
+The production browser tests exercise startup before the React bundle arrives, interrupted entry and data requests, retry without a page reload, replay, refresh and first-visit tour ordering. The scientific snapshot and solver inputs remain unchanged.

@@ -1,0 +1,186 @@
+.transport {
+  margin: 0 0 20px;
+}
+.transport .clock {
+  margin-bottom: 8px;
+}
+.transport-tools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.transport-tools output {
+  font: 13px 'JetBrains Mono';
+  color: #bce8ff;
+  margin-left: auto;
+}
+.transport small,
+.thermal-net small {
+  display: block;
+  margin-top: 10px;
+}
+.transport .clock .flux input {
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+.thermal-net {
+  min-width: 0;
+}
+.thermal-net svg {
+  width: 100%;
+  height: auto;
+  min-width: 560px;
+  display: block;
+}
+.thermal-net g[role='button'] {
+  cursor: pointer;
+}
+.thermal-net g:focus-visible rect {
+  stroke: #fff;
+  stroke-width: 3;
+}
+.thermal-net text {
+  text-anchor: middle;
+  font: 14px 'JetBrains Mono';
+  fill: #edf4ff;
+}
+.network-scroll {
+  overflow-x: auto;
+}
+.grid article.thermal-net,
+.grid .thermal-net {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  backdrop-filter: none;
+}
+.science-plot:fullscreen {
+  background: #071424;
+  overflow: auto;
+}
+.plot-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+@keyframes sweep-graph {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes axis-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes rise-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes digit-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+}
+@keyframes thermal-flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion='on'] .thermal-net.in-view .heat-flow {
+    animation: thermal-flow 0.85s linear infinite;
+  }
+  html[data-motion='on'] .chart.seen svg,
+  html[data-motion='on'] .science-plot.seen .plot-container {
+    animation: axis-in 0.65s ease-out;
+  }
+  html[data-motion='on'] .chart.seen svg > polyline,
+  html[data-motion='on'] .science-plot.seen .scatterlayer {
+    animation: sweep-graph 0.92s ease-out;
+  }
+  html[data-motion='on'] .metric.seen .number .digit {
+    display: inline-block;
+    animation: digit-in 0.62s backwards;
+  }
+  html[data-motion='on'] .science-plot.seen .barlayer .point {
+    transform-box: fill-box;
+    transform-origin: left;
+    animation: rise-bar 0.7s backwards;
+  }
+  html[data-motion='on'] .science-plot.seen .points path,
+  html[data-motion='on'] .matrix.seen button,
+  html[data-motion='on'] .study-map.seen button {
+    animation: axis-in 0.7s backwards;
+  }
+  html[data-motion='on']
+    :is(.barlayer, .points, .matrix, .study-map)
+    > :nth-child(2n) {
+    animation-delay: 65ms;
+  }
+  html[data-motion='on']
+    :is(.barlayer, .points, .matrix, .study-map)
+    > :nth-child(3n) {
+    animation-delay: 130ms;
+  }
+  html[data-motion='on'] .barlayer .point:nth-child(2n) {
+    animation-delay: 0.12s;
+  }
+  html[data-motion='on'] .barlayer .point:nth-child(3n) {
+    animation-delay: 0.21s;
+  }
+}
+html[data-motion='off'] .shell *,
+html[data-motion='off'] .shell *::before,
+html[data-motion='off'] .shell *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html.inactive .shell *,
+.seen:not(.in-view) * {
+  animation-play-state: paused !important;
+}
+@media (max-width: 700px) {
+  .transport-tools output {
+    margin-left: 0;
+  }
+  .transport-tools button {
+    font-size: 12px;
+  }
+}
+
+.lab .thermal-net {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 29px;
+  background: rgba(81, 127, 174, 0.12);
+  backdrop-filter: blur(8px) saturate(110%);
+  box-shadow: inset 0 1px 0 rgba(111, 165, 195, 0.8);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion='on'] .bar.seen .tornado i {
+    animation: rise-bar 0.72s ease-out backwards;
+  }
+  html[data-motion='on'] .bar.seen:nth-child(2n) .tornado i {
+    animation-delay: 90ms;
+  }
+  html[data-motion='on'] .bar.seen:nth-child(3n) .tornado i {
+    animation-delay: 170ms;
+  }
+}

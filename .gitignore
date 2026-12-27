@@ -23,3 +23,7 @@ comsol/*.csv
 .vscode/
 .ipynb_checkpoints/
 comsol/inputs_10_orbits/
+
+.checkpoints/
+
+.tanit-lab/

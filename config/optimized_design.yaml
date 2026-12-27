@@ -1,0 +1,38 @@
+
+# Selected passive thermal control design
+# CubeSat Thermal Engineering Project
+
+design_name: maximum_thermal_margin
+
+design_variables:
+  battery_conductance: 0.07333333333333333
+  electronics_conductance: 0.60
+  payload_conductance: 0.40
+  side_emissivity: 0.5222222222222223
+  end_emissivity: 0.80
+  end_absorptivity: 0.30
+
+nominal_performance:
+  battery_minimum_C: 21.7002
+  battery_maximum_C: 23.1890
+  battery_swing_K: 1.4889
+  minimum_thermal_margin_K: 21.7002
+  additional_heating_W: 0.0
+
+robustness:
+  scenarios_tested: 27
+  scenarios_passed: 27
+  acceptance_percent: 100.0
+  worst_battery_minimum_C: 10.7990
+  worst_battery_maximum_C: 35.4272
+  worst_battery_swing_K: 1.9465
+  worst_thermal_margin_K: 9.5728
+  robust_thermal_pass: true
+  robust_target_pass: true
+
+verification:
+  numerical_verification: passed
+  robustness_screening: passed
+  optimized_3D_verification: not_performed
+  experimental_validation: not_performed
+  global_optimality: not_established

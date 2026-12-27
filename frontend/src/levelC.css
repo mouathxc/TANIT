@@ -1,0 +1,60 @@
+﻿.level-c {
+  border-top: 1px solid #94a8c238;
+  margin-top: 18px;
+  padding-top: 16px;
+  overflow-wrap: anywhere;
+}
+.level-c h3 {
+  margin: 0 0 14px;
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.4;
+}
+.level-c strong {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 15px;
+}
+.level-c strong.good {
+  color: #34d399;
+}
+.level-c strong.warn {
+  color: #fbbf24;
+}
+.level-c svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.level-c dl {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 9px 14px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.level-c dt {
+  color: #94a8c2;
+}
+.level-c dd {
+  margin: 0;
+  color: #edf4ff;
+  font-weight: 500;
+}
+.level-c summary {
+  color: #38bdf8;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 8px 0;
+}
+.level-c b {
+  color: #edf4ff;
+}
+@media (max-width: 520px) {
+  .level-c dl {
+    display: block;
+  }
+  .level-c dd {
+    margin-bottom: 10px;
+  }
+}

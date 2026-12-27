@@ -1,0 +1,310 @@
+/* This sheet is linked from HTML so the first paint is the startup scene. */
+html:has(#startup:not([hidden])) {
+  overflow: hidden;
+}
+#startup[hidden],
+#startup [hidden] {
+  display: none;
+}
+#startup:not([hidden]) {
+  display: grid;
+  grid-template-rows: minmax(62px, 1fr) auto minmax(62px, 1fr);
+  justify-items: center;
+  align-items: center;
+  overflow: auto;
+  isolation: isolate;
+  text-align: center;
+  font-family: Inter, system-ui, sans-serif;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    #0b2343 0%,
+    #061328 37%,
+    #030916 79%
+  );
+}
+#startup::before,
+#startup::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, #c3e9ff 0.8px, transparent 1.4px),
+    radial-gradient(circle, #8fc8ff 0.7px, transparent 1.1px),
+    radial-gradient(circle, #6b9dbc 0.6px, transparent 1px);
+  background-size:
+    257px 233px,
+    191px 173px,
+    107px 139px;
+  background-position:
+    13px 19px,
+    48px 79px,
+    3px 17px;
+  mask-image: radial-gradient(ellipse, transparent 8%, black 68%);
+  opacity: 0.58;
+  animation:
+    star-drift 28s linear infinite alternate,
+    star-pulse 4s ease-in-out infinite alternate;
+}
+#startup::after {
+  transform: rotate(180deg);
+  background-size:
+    307px 221px,
+    157px 129px,
+    133px 151px;
+  animation-duration: 42s, 5s;
+  animation-delay:
+    -9s,
+    -3s;
+}
+@keyframes star-drift {
+  to {
+    background-position:
+      13px 252px,
+      48px 252px,
+      3px 156px;
+  }
+}
+@keyframes star-pulse {
+  from {
+    opacity: 0.29;
+  }
+  to {
+    opacity: 0.76;
+  }
+}
+#startup button {
+  background: #0d1e34;
+  color: #d7e9ff;
+  font:
+    500 14px Inter,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  border: 1px solid #45617e;
+  border-radius: 30px;
+  min-height: 44px;
+  padding: 10px 18px;
+}
+#startup button:hover {
+  color: #fff;
+  border-color: #60d5ff;
+  background: #163352;
+}
+#startup button:focus-visible {
+  outline: 2px solid #67dcff;
+  outline-offset: 4px;
+}
+#skip-intro {
+  position: fixed;
+  top: max(env(safe-area-inset-top), clamp(12px, 3vw, 32px));
+  right: max(env(safe-area-inset-right), clamp(14px, 3vw, 36px));
+  z-index: 2;
+}
+#skip-intro kbd {
+  font:
+    11px 'JetBrains Mono',
+    monospace;
+  color: #adbfdb;
+  margin-left: 6px;
+}
+.boot-panel {
+  grid-row: 2;
+  width: min(94vw, 480px);
+}
+.orbital-loader {
+  width: clamp(158px, 28vmin, 255px);
+  aspect-ratio: 1;
+  margin: 0 auto clamp(14px, 3vh, 34px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  animation: brand-reveal 1.35s ease-out backwards;
+}
+.orbital-loader img {
+  width: 61%;
+  height: auto;
+}
+.plasma,
+.plasma::before,
+.plasma::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.plasma {
+  background: conic-gradient(
+    transparent 1%,
+    #1a59cf 24%,
+    #74f4ff 41%,
+    transparent 44%,
+    #164493 60%,
+    #35cbff 92%,
+    transparent
+  );
+  mask-image: radial-gradient(
+    closest-side,
+    transparent 59%,
+    #0002 83%,
+    #000 96%,
+    transparent 100%
+  );
+  animation:
+    boot-orbit 3.6s linear infinite,
+    energize 2.4s ease-in-out 2s infinite alternate;
+}
+.plasma::before,
+.plasma::after {
+  content: '';
+  border: 2px solid #54e6ff;
+  border-left-color: transparent;
+  border-radius: 49% 47% 54% 50%;
+  animation: boot-orbit 1.95s linear infinite reverse;
+}
+.plasma::after {
+  inset: 5%;
+  border-color: #368efe transparent #7bf3ff;
+  animation-duration: 1.4s;
+}
+@keyframes boot-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes energize {
+  to {
+    scale: 0.95;
+    opacity: 0.7;
+  }
+}
+@keyframes brand-reveal {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+    transform: scale(0.95);
+  }
+}
+.boot-name {
+  display: block;
+  margin: auto;
+  width: min(68vw, 342px);
+  height: auto;
+  animation: brand-reveal 1.05s 0.32s backwards;
+}
+.boot-tagline {
+  font-size: clamp(14px, 2.1vw, 19px);
+  font-weight: 500;
+  letter-spacing: 0.095em;
+  color: #70d8ff;
+  animation: brand-reveal 1s 0.75s backwards;
+}
+.startup-meter {
+  height: 2px;
+  width: min(65vw, 310px);
+  margin: clamp(28px, 5vh, 54px) auto 16px;
+  background: #203e59;
+  overflow: hidden;
+}
+.startup-meter i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #2972da, #65e9ff);
+  transform-origin: left;
+  animation: startup-time 8s linear both;
+}
+@keyframes startup-time {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+#startup-status {
+  font:
+    12px/1.6 'JetBrains Mono',
+    monospace;
+  color: #bed1ea;
+  min-height: 20px;
+}
+.boot-credit {
+  grid-row: 3;
+  align-self: end;
+  margin: 18px 0 max(22px, env(safe-area-inset-bottom));
+  font-size: 13px;
+  color: #9bb1cc;
+}
+#startup-error p {
+  font:
+    14px/1.55 Inter,
+    system-ui,
+    sans-serif;
+  color: #ffce87;
+  padding: 0 20px;
+}
+#startup:is([data-skipped], [data-waiting], [data-failed]) .startup-meter {
+  visibility: hidden;
+}
+#startup:is([data-skipped], [data-waiting], [data-failed])
+  :is(.orbital-loader, .boot-name, .boot-tagline) {
+  animation: none;
+}
+#startup[data-failed] .plasma {
+  display: none;
+}
+#startup[data-exit] {
+  opacity: 0;
+  transition: opacity var(--exit-time) ease-in-out;
+}
+#startup[data-exit] + #root[inert] {
+  visibility: visible;
+}
+#startup[data-exit] + #root {
+  animation: mission-entry var(--exit-time) ease-out both;
+}
+@keyframes mission-entry {
+  from {
+    opacity: 0.35;
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+@media (max-height: 580px) {
+  .orbital-loader {
+    width: min(32vh, 140px);
+    margin-bottom: 6px;
+  }
+  .boot-name {
+    width: 160px;
+  }
+  .startup-meter {
+    margin: 14px auto 7px;
+  }
+  .boot-credit {
+    margin: 10px auto;
+  }
+  #startup:not([hidden]) {
+    grid-template-rows: minmax(46px, 1fr) auto minmax(40px, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #startup *,
+  #startup::before,
+  #startup::after,
+  .plasma::before,
+  .plasma::after,
+  #startup[data-exit] + #root {
+    animation: none !important;
+    transition: none !important;
+  }
+  #startup .startup-meter {
+    display: none;
+  }
+  #startup-status {
+    margin-top: 24px;
+  }
+}

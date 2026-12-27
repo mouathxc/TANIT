@@ -1,0 +1,363 @@
+.intro,
+.guide section,
+.tour {
+  background: rgba(81, 127, 174, 0.12);
+  backdrop-filter: blur(8px) saturate(110%);
+  border: 1px solid var(--line);
+  border-radius: 29px;
+  box-shadow: inset 0 1px 0 rgba(111, 165, 195, 0.8);
+}
+.heading {
+  flex-wrap: wrap;
+}
+.heading h1:focus,
+.tour h2:focus {
+  outline: none;
+}
+.intro {
+  padding: 12px 21px;
+  margin-bottom: 14px;
+}
+summary {
+  color: var(--cyan);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.55;
+  padding: 4px 0;
+}
+summary:focus-visible,
+.lookup input:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+.intro summary {
+  color: #d2e8fe;
+  font-weight: 600;
+}
+.intro p {
+  max-width: 88ch;
+}
+.intro button,
+.guide button:not(.tools button, .matrix button),
+.guide section a {
+  color: var(--cyan);
+}
+.explain {
+  margin-top: 10px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  position: relative;
+}
+.explain > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #b7d5ef;
+}
+.explain > summary::after {
+  content: '+';
+  margin-left: auto;
+  color: var(--cyan);
+}
+.explain[open] > summary::after {
+  content: '−';
+}
+.explain strong,
+.intro strong,
+.guide strong {
+  color: #e8f3ff;
+}
+.explain small {
+  display: block;
+  font: 11px/1.6 var(--mono);
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+.hint {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  display: none;
+  padding: 12px;
+  color: #e2f3ff;
+  background: #10263e;
+  border: 1px solid #39546d;
+  border-radius: 15px;
+  font-size: 13px;
+  line-height: 1.5;
+  z-index: 2;
+  max-width: 41ch;
+}
+.explain:not([open]) > summary:is(:hover, :focus-visible) + .hint,
+.hint:hover {
+  display: block;
+}
+.guide {
+  max-width: 1000px;
+  animation: reveal 0.3s;
+}
+.guide section {
+  padding: clamp(18px, 3vw, 38px);
+  margin-bottom: 20px;
+  scroll-margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+.guide section:target {
+  border-color: #579ebe;
+}
+.guide nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+  margin-bottom: 18px;
+}
+.guide nav a {
+  color: var(--cyan);
+  background: #142439;
+  border: 1px solid var(--line);
+  padding: 7px 12px;
+}
+.guide h2 {
+  font-size: clamp(19px, 2vw, 24px);
+  margin-bottom: 16px;
+}
+.guide h3 {
+  font-size: 16px;
+  margin: 20px 0 10px;
+}
+.guide p,
+.guide li,
+#glossary dd {
+  font-size: 14px;
+  line-height: 1.75;
+  max-width: 78ch;
+  color: #b8cce1;
+}
+.guide code {
+  display: block;
+  font: 13px/1.65 var(--mono);
+  padding: 9px 12px;
+  background: #07182a;
+  border-left: 2px solid #58d9ea;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.guide figure {
+  margin: 20px 0;
+  max-width: 530px;
+}
+.guide figure svg {
+  width: 100%;
+}
+.guide figcaption {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.path {
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.path li:after {
+  content: ' →';
+  color: var(--cyan);
+  margin-left: 6px;
+}
+.path li:last-child:after {
+  content: '';
+}
+.study-plot {
+  border-top: 1px solid var(--line);
+  margin: 20px 0 12px;
+  max-width: 750px;
+}
+.guide .study-plot p {
+  font-size: 13px;
+}
+.lookup {
+  max-width: 460px;
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  background: #08172a;
+  border-radius: 14px;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.lookup input {
+  width: 100%;
+  background: none;
+  color: white;
+  border: 0;
+  padding: 6px;
+  min-width: 0;
+  font: inherit;
+}
+#glossary dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 305px), 1fr));
+  gap: 18px 32px;
+}
+#glossary dt {
+  font-weight: 600;
+  color: var(--cyan);
+  padding: 12px 0 5px;
+  border-top: 1px solid var(--line);
+}
+#glossary dd {
+  margin: 0;
+}
+body:has(.tour[open]) {
+  overflow: hidden;
+}
+.shell:has(.tour) main {
+  padding-bottom: 60vh;
+}
+.shell:has(.tour) .grid {
+  animation: none;
+}
+article[data-tour-active='true'] {
+  outline: 2px solid var(--cyan);
+  box-shadow: 0 0 26px #2ed1ff33;
+  background-color: #10243b;
+}
+.shell:has(.tour)
+  :is(
+    article:not([data-tour-active='true']),
+    aside,
+    .findings:not([data-tour-active="true"]),
+    .clock,
+    .intro,
+    .brand,
+    .heading,
+    footer
+  ) {
+  opacity: 0.32;
+}
+.tour {
+  position: fixed;
+  margin: 0;
+  inset: auto;
+  width: min(354px, calc(100vw - 24px));
+  max-height: 72dvh;
+  background: #0d2036;
+  border-color: #3e7691;
+  transition:
+    top 0.22s,
+    left 0.22s;
+  overflow: auto;
+}
+.tour::backdrop {
+  background: #02071012;
+}
+.tour-copy {
+  animation: reveal 0.24s;
+}
+.tour-copy small {
+  font: 12px var(--mono);
+  color: var(--cyan);
+}
+.tour progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  accent-color: var(--cyan);
+  margin: 10px 0 17px;
+}
+.tour p {
+  color: #c2d4e6;
+}
+.tour-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+}
+.tour-actions button:first-child {
+  margin-right: auto;
+}
+.tour-actions .primary {
+  background: var(--cyan);
+  color: #0b2136;
+  font-weight: 600;
+  padding: 10px 15px;
+}
+aside {
+  max-height: calc(100dvh - 38px);
+  overflow-y: auto;
+}
+@media (max-width: 620px) {
+  .heading h1 {
+    font-size: 22px;
+  }
+  .heading button {
+    font-size: 12px;
+  }
+  .tour {
+    padding: 14px 16px;
+  }
+  .tour p {
+    margin: 9px 0;
+  }
+  .tour progress {
+    margin: 6px 0 11px;
+  }
+  .intro {
+    padding: 11px 17px;
+  }
+  .guide section {
+    scroll-margin-top: 65px;
+  }
+  .compact aside {
+    overflow: hidden;
+  }
+}
+@media (max-height: 580px) {
+  .tour {
+    max-height: 65dvh;
+    padding: 12px;
+  }
+  .tour-actions {
+    position: sticky;
+    bottom: 0;
+    background: #0d2036;
+  }
+}
+
+.hint[hidden] {
+  display: none !important;
+}
+.chart .sample:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  margin: 0;
+  overflow: hidden;
+}
+.chart .sample:focus {
+  width: 95%;
+  display: block;
+  margin: 12px auto;
+}
+.chart-axis span {
+  flex-basis: 100%;
+  line-height: 1.5;
+}
+.guide p a {
+  padding: 0;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.matrix button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 1px;
+}
+
+#glossary dt:target {
+  color: #ffcc80;
+}

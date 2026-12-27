@@ -1,0 +1,82 @@
+
+/* Adjustable glass material */
+
+.glass-panel {
+  position: relative;
+  min-width: 0;
+
+  background: color-mix(
+    in srgb,
+    var(--glass-tint, #ffffff)
+      calc(var(--glass-opacity, 0.3) * 100%),
+    transparent
+  );
+
+  backdrop-filter:
+    blur(var(--glass-blur, 22px))
+    saturate(var(--glass-saturation, 120%));
+
+  -webkit-backdrop-filter:
+    blur(var(--glass-blur, 22px))
+    saturate(var(--glass-saturation, 120%));
+
+  border: 1px solid rgba(
+    255, 255, 255,
+    calc(var(--glass-edge, 0.6) * 0.25)
+  );
+
+  border-radius: var(--glass-radius, 20px);
+
+  box-shadow:
+    inset 0 1px 0 rgba(
+      255, 255, 255,
+      calc(var(--glass-edge, 0.6) * 0.5)
+    ),
+    0 8px 32px rgba(0, 0, 0, 0.12);
+
+  transition:
+    background 180ms ease,
+    border-radius 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+/* Interactive material */
+
+.glass-interactive:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 12px 36px rgba(0, 0, 0, 0.2);
+}
+
+/* Elevated floating panels */
+
+.glass-elevated {
+  box-shadow:
+    inset 0 1px 0 rgba(
+      255, 255, 255,
+      calc(var(--glass-edge, 0.6) * 0.6)
+    ),
+    0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* Keyboard accessibility */
+
+.glass-interactive:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 4px;
+}
+
+/* Reduced-motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-panel {
+    transition: none;
+  }
+
+  .glass-interactive:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,100 @@
+
+# Passive thermal control optimization
+# Preliminary engineering design space.
+# All temperatures are in Celsius.
+# Conductances are in W/K.
+
+design_variables:
+
+  battery_conductance:
+    baseline: 0.25
+    minimum: 0.02
+    maximum: 0.50
+
+  electronics_conductance:
+    baseline: 0.60
+    minimum: 0.20
+    maximum: 1.20
+
+  payload_conductance:
+    baseline: 0.40
+    minimum: 0.10
+    maximum: 0.80
+
+  side_emissivity:
+    baseline: 0.85
+    minimum: 0.40
+    maximum: 0.95
+
+  end_emissivity:
+    baseline: 0.80
+    minimum: 0.10
+    maximum: 0.95
+
+  end_absorptivity:
+    baseline: 0.30
+    minimum: 0.10
+    maximum: 0.90
+
+objectives:
+
+  battery_target_minimum_C: 5.0
+  additional_heating_W: 0.0
+
+constraints:
+
+  battery:
+    minimum: 0.0
+    maximum: 45.0
+
+  electronics:
+    minimum: -20.0
+    maximum: 70.0
+
+  payload:
+    minimum: -10.0
+    maximum: 50.0
+
+sensitivity:
+
+  samples_per_variable: 7
+
+simulation:
+
+  minimum_orbits: 10
+  maximum_orbits: 100
+  periodic_tolerance: 0.01
+  time_step: 10.0
+  relative_tolerance: 1.0e-6
+  absolute_tolerance: 1.0e-8
+
+optimization:
+
+  random_seed: 42
+design_space:
+
+  variables:
+    - battery_conductance
+    - side_emissivity
+
+  samples_per_variable: 10
+
+  selection:
+    battery_target_minimum_C: 5.0
+    maximum_relative_energy_error_percent: 0.1
+robustness:
+
+  battery_power_factors:
+    - 0.5
+    - 1.0
+    - 1.5
+
+  environmental_power_factors:
+    - 0.9
+    - 1.0
+    - 1.1
+
+  battery_conductance_factors:
+    - 0.8
+    - 1.0
+    - 1.2
