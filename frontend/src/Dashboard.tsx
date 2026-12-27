@@ -39,7 +39,6 @@ import './guide.css'
 import { Findings, Focus } from './Metrics'
 import './hierarchy.css'
 
-const Lab = lazy(() => import('./Lab'))
 const pages = [
   'Overview',
   'Orbital Mechanics',
@@ -426,15 +425,10 @@ export default function Dashboard({
             )}
           </header>
           {page === 6 ? (
-            <Suspense
-              fallback={
-                <p role="status">
-                  <i className="spinner" /> Opening Lab…
-                </p>
-              }
-            >
-              <Lab m={m} interactive={interactive} />
-            </Suspense>
+            <article role="status">
+              <h2>Simulation Lab is in development</h2>
+              <p>Interactive simulations are not available yet. Explore the research pages to view the existing results.</p>
+            </article>
           ) : page === 5 ? (
             <Guide m={m} info={info} start={start} open={visit} />
           ) : (

@@ -336,7 +336,7 @@ export function tourSteps(m: Mission): Step[] {
       text:
         'Level C · ' +
         levelCStatus +
-        '. Both models identify baseline battery overcooling. Periodic convergence and mesh independence remain unestablished. Optimized 3D verification and experiments are outside this study. Open Simulation Lab to run separate Python predictions.',
+        '. Both models identify baseline battery overcooling. Periodic convergence and mesh independence remain unestablished. Optimized 3D verification and experiments are outside this study. The Simulation Lab is in development.',
     },
   ]
 }

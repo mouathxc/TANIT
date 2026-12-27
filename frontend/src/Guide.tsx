@@ -460,33 +460,9 @@ export default function Guide({
         </p>
       </section>
       <section>
-        <h2>Run your own experiment</h2>
-        <p>
-          In Simulation Lab, start from a preset. The orbit preview is
-          analytical. Run Simulation computes new heat loads and integrates
-          temperatures. Compare final orbits at the same orbital phase and check
-          convergence before interpreting a margin. A negative margin means an
-          assumed limit was exceeded. Lab predictions never inherit the research
-          verification status.
-        </p>
-        <details>
-          <summary>From a draft to a sensitivity study</summary>
-          <p>
-            Save inputs in Experiment Library and compare the last orbit of each
-            run. A shorter orbit has less elapsed time at the same phase. In
-            Parametric Studies, vary one input to isolate its effect or cross
-            two axes to see interactions. In Optimization Studio, a Pareto point
-            trades battery swing against worst margin. A deterministic
-            uncertainty grid tests only its listed scenarios.
-          </p>
-          <p>
-            High-Fidelity COMSOL exports absorbed fluxes. Apply them once in a
-            separate model copy. An imported average checks the shape of a
-            temperature curve. It cannot certify mesh independence or
-            experimental agreement.
-          </p>
-        </details>
-        <button onClick={() => open(6)}>Open Simulation Lab</button>
+        <h2>Simulation Lab</h2>
+        <p>Interactive simulations are in development. The research pages present the existing results.</p>
+        <button onClick={() => open(6)}>View Simulation Lab</button>
       </section>
       <Glossary />
       <section id="references">
